@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+scikit-image
+scipy
+matplotlib
+seaborn
+pillow
+joblib
+torch
+torchvision
+xgboost
+segmentation-models-pytorch
+kagglehub

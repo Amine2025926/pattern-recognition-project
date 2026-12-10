@@ -1,0 +1,22 @@
+﻿__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# data / artifacts
+data/
+work/
+results/*
+!results/.gitkeep
+report/*
+!report/.gitkeep
+*.pt
+*.pth
+*.npy
+
+# env / os
+.env
+.venv/
+venv/
+.DS_Store
+Thumbs.db
