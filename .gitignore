@@ -10,6 +10,8 @@ results/*
 !results/.gitkeep
 !results/figures/
 !results/figures/**
+!results/*.csv
+!results/*.png
 report/*
 !report/.gitkeep
 *.pt
