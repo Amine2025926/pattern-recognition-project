@@ -1,33 +1,55 @@
-﻿# Projet RFVI — Détection d'anomalies industrielles (VisA)
+﻿# Détection d'anomalies industrielles sur VisA
 
-Pipeline complet : EDA → baseline classique → représentations (ResNet/AE) → ensembles → CBIR + segmentation → évaluation.
+M2 Pattern Recognition — Pipeline complet : EDA → baseline classique → représentations (ResNet/AE) → ensembles → CBIR + segmentation → évaluation.
 
-## Notebooks
-
-| Notebook | Contenu |
-|---|---|
-| `01_eda` | Exploration, split fixe (`seed=42`), contrôle de leakage |
-| `02_baseline` | HOG + LBP + couleur, SVM / RF |
-| `03_embeddings` | ResNet50 linear probing, kNN-normal, autoencoder |
-| `04_ensembles` | Bagging OOB, XGBoost, stacking OOF |
-| `05_specialized_cbir_segmentation` | CBIR + U-Net |
-| `06_evaluation` | Tableau final, ROC/PR, analyse d'erreurs |
+L'objectif : décider si une image d'objet industriel est **normale** ou **anormale** (défaut), localiser le défaut, et retrouver des images similaires.
 
 ## Dataset
 
-- **VisA** (Kaggle : `aminebelhadi12/visa-dataset`)
-- Seed : `42`
-- Split : `splits.csv` (généré une seule fois, puis rechargé)
+- **VisA** (Kaggle : `aminebelhadi12/visa-dataset`) : 10 821 images, 12 catégories, 11,1 % d'anomalies
+- Défauts très petits : surface médiane **0,18 %** de l'image (~30 pixels)
+- **Split stratifié** (catégorie × label) 70/15/15, `seed=42`, généré une seule fois → `splits.csv`
+- **Contrôle de leakage** : empreintes MD5 → 0 doublon exact, 0 image partagée entre splits
+- **Seuil** choisi sur `val` (max F1), **évaluation sur `test`** uniquement
 
-## Exécution
+## Résultats (test : 1 624 images, 180 anomalies)
 
-Ordre d'exécution : `01` → `02` → `03` → `04` → `05` → `06`.
+| Méthode | Famille | AUROC | PR-AUC | F1 |
+|---|---|---|---|---|
+| Random Forest (HOG+LBP+couleur) | Baseline | **0,959** | 0,784 | 0,679 |
+| SVM RBF (HOG+LBP+couleur) | Baseline | 0,950 | 0,785 | **0,728** |
+| Stacking (OOF) | 2. Ensembles | 0,935 | 0,738 | 0,689 |
+| XGBoost | 2. Ensembles | 0,933 | 0,745 | 0,667 |
+| Bagging (300 arbres) | 2. Ensembles | 0,926 | 0,644 | 0,612 |
+| ResNet50 + linear probing | 1. Représentations | 0,913 | 0,699 | 0,621 |
+| SSL SimCLR + linear probing (optionnel) | 1. Représentations | 0,869 | 0,589 | 0,480 |
+| kNN aux normales | 1. Représentations | 0,731 | 0,340 | 0,285 |
+| U-Net ResNet34 (max proba) | 3. Spécialisé | 0,617* | 0,375 | 0,360 |
+| Autoencodeur (reconstruction) | 1. Représentations | 0,593 | 0,178 | 0,278 |
 
-```bash
-pip install -r requirements.txt
-```
+\* U-Net non déterministe (GPU) : AUROC 0,602 à 0,650 selon le run. IoU 0,086, Dice 0,123.
 
-Lancer ensuite les notebooks dans l'ordre depuis le dossier `notebooks/`.
+**Constat principal** : la baseline classique bat les modèles profonds. Les défauts minuscules sont perdus lors du redimensionnement à 224/256 px. L'analyse de segmentation le confirme : l'IoU est ~8× meilleur sur les grands défauts que sur les petits.
+
+Tableau complet avec intervalles de confiance bootstrap : [`results/final_table.csv`](results/final_table.csv).
+
+## Notebooks
+
+| Notebook | Contenu | Inputs Kaggle |
+|---|---|---|
+| `01_eda` | Exploration, split fixe (`seed=42`), contrôle de leakage, PCA | `visa-dataset` |
+| `02_baseline` | HOG + LBP + couleur → SVM / Random Forest | `visa-dataset` + split |
+| `03_embeddings` | ResNet50 linear probing, kNN-normal, autoencodeur | `visa-dataset` + split |
+| `04_ensembles` | Bagging OOB, XGBoost, stacking OOF | `visa-dataset` + split |
+| `05_specialized_cbir_segmentation` | CBIR + U-Net (segmentation) | `visa-dataset` + split |
+| `06_evaluation` | Tableau final, ROC/PR, AUROC/catégorie, analyse d'erreurs | `visa-dataset` + split |
+
+GPU recommandé pour `03` et `05` ; `01`, `02`, `04`, `06` tournent sur CPU.
+
+## Figures
+
+Toutes les figures sont dans [`results/figures/`](results/figures) (19 figures, organisées par famille) :
+`eda/`, `baseline/`, `embeddings/`, `ensembles/`, `segmentation/`, `evaluation/`, `ssl/`, `cbir/`.
 
 ## Structure du projet
 
@@ -35,12 +57,29 @@ Lancer ensuite les notebooks dans l'ordre depuis le dossier `notebooks/`.
 .
 ├── notebooks/          # 01_eda -> 06_evaluation
 ├── src/                # data.py, features.py, utils.py
-├── results/            # sorties / prédictions (généré)
-├── report/             # rapport
+├── results/            # splits.csv, final_table.csv, preds_*.csv
+│   └── figures/        # figures générées par les notebooks
+├── report/             # Rapport_VisA_final.docx
 ├── requirements.txt
 └── README.md
 ```
 
+## Exécution
+
+```bash
+pip install -r requirements.txt
+```
+
+Puis, sur Kaggle : ajouter `visa-dataset` en input. Exécuter `01_eda` une première fois pour générer `splits.csv`, l'exporter comme dataset (ex. `visa-split-42`), puis l'ajouter en input des notebooks `02` → `06` et les lancer dans l'ordre.
+
+## Limites et perspectives
+
+- Un seul split (intervalles bootstrap uniquement) ; seuil sensible au jeu de validation
+- Résolution = goulot d'étranglement → patches haute résolution, méthodes multi-échelle (PatchCore)
+- U-Net / autoencodeur non déterministes sur GPU (variance documentée dans le rapport)
+
 ## Équipe / rôles
 
-(à remplir)
+- (nom) — (rôle)
+- (nom) — (rôle)
+- (nom) — (rôle)
