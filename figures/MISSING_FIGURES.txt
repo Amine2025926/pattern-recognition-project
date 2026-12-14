@@ -1,0 +1,14 @@
+# Figures manquantes - Telecharger depuis Kaggle
+
+- [ ] `eda/eda_defect_size.png` <- 01_eda.ipynb
+- [ ] `eda/eda_pca.png` <- 01_eda.ipynb
+- [ ] `baseline/baseline_conf_roc.png` <- 02_baseline.ipynb
+- [ ] `embeddings/ae_training.png` <- 03_embeddings.ipynb
+- [ ] `embeddings/tsne_resnet.png` <- 03_embeddings.ipynb
+- [ ] `ensembles/bagging_oob.png` <- 04_ensembles.ipynb
+- [ ] `ensembles/xgboost_importance.png` <- 04_ensembles.ipynb
+- [ ] `ensembles/stacking_weights.png` <- 04_ensembles.ipynb
+- [ ] `segmentation/unet_training.png` <- 05_specialized_cbir_segmentation.ipynb
+- [ ] `segmentation/seg_size_analysis.png` <- 05_specialized_cbir_segmentation.ipynb
+- [ ] `evaluation/pr_curves.png` <- 06_evaluation.ipynb
+- [ ] `evaluation/error_examples.png` <- 06_evaluation.ipynb
