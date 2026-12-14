@@ -8,6 +8,8 @@ data/
 work/
 results/*
 !results/.gitkeep
+!results/figures/
+!results/figures/**
 report/*
 !report/.gitkeep
 *.pt
