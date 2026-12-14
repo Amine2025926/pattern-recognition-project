@@ -1,5 +1,3 @@
-# Figures: 17/19 presentes
+# Figures: 19/19 presentes
 
-# Manquantes:
-- [ ] segmentation/unet_training.png
-- [ ] segmentation/seg_size_analysis.png
+Toutes les figures sont presentes.
