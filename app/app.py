@@ -184,7 +184,7 @@ with tab_detect:
 
         if raw is not None:
             img_show = np.asarray(Image.open(__import__("io").BytesIO(raw)).convert("RGB"))
-            st.image(img_show, caption="Image d'entree", use_container_width=True)
+            st.image(img_show, caption="Image d'entree", width="stretch")
 
     with right:
         st.subheader("2. Verdict")
@@ -252,12 +252,12 @@ with tab_detect:
                         )
                         col_a, col_b = st.columns(2)
                         with col_a:
-                            st.image(img_show_rgb, caption="Original", use_container_width=True)
+                            st.image(img_show_rgb, caption="Original", width="stretch")
                         with col_b:
                             st.image(
                                 overlay_heatmap(img_show_rgb, prob),
                                 caption="Carte du defaut (U-Net)",
-                                use_container_width=True,
+                                width="stretch",
                             )
 
                         st.caption(
@@ -290,7 +290,7 @@ with tab_results:
             show.style.format(
                 {k: "{:.3f}" for k in ["auroc", "pr_auc", "f1", "precision", "recall"] if k in show.columns}
             ),
-            use_container_width=True,
+            width="stretch",
         )
 
         st.divider()
@@ -306,7 +306,7 @@ with tab_results:
         for rel, caption in figures:
             fp = FIG_DIR / rel
             if fp.exists():
-                st.image(str(fp), caption=caption, use_container_width=True)
+                st.image(str(fp), caption=caption, width="stretch")
 
 # =========================================================== TAB 3 : PROTOCOLE
 with tab_protocol:
