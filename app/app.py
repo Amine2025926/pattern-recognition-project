@@ -67,8 +67,13 @@ def load_final_table() -> pd.DataFrame | None:
     return df
 
 
-def overlay_heatmap(orig: np.ndarray, prob: np.ndarray, alpha: float = 0.45) -> np.ndarray:
-    """Superpose la carte de probabilite (0..1) sur l'image d'origine."""
+def overlay_heatmap(orig: np.ndarray, prob: np.ndarray, alpha: float = 0.5,
+                    seuil: float = 0.12) -> np.ndarray:
+    """Superpose la carte de probabilite (0..1) sur l'image d'origine.
+
+    Seules les zones ou la probabilite depasse `seuil` sont colorisees : le fond
+    reste l'image d'origine, ce qui rend le defaut beaucoup plus lisible.
+    """
     h, w = orig.shape[:2]
     try:
         resample = Image.Resampling.BILINEAR
@@ -83,7 +88,10 @@ def overlay_heatmap(orig: np.ndarray, prob: np.ndarray, alpha: float = 0.45) -> 
         heat = (cm.turbo(p)[..., :3] * 255).astype(np.float32)
     except Exception:  # pragma: no cover
         heat = np.stack([p * 255.0] * 3, axis=-1).astype(np.float32)
-    out = (1 - alpha) * orig.astype(np.float32) + alpha * heat
+
+    out = orig.astype(np.float32).copy()
+    active = p >= seuil
+    out[active] = (1 - alpha) * out[active] + alpha * heat[active]
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -122,7 +130,12 @@ with st.sidebar:
 
     if bundle.thresholds:
         with st.expander("Seuils charges"):
-            st.json(bundle.thresholds)
+            st.json({k: v for k, v in bundle.thresholds.items() if k != "meta"})
+            st.caption(
+                "Seuils recalculés sur la validation de ce poste (scikit-learn 1.10). "
+                "L'exécution Kaggle du rapport donne 0,242 pour le Random Forest "
+                "(écart de calibration, AUROC identique : 0,959)."
+            )
 
     if bundle.errors:
         with st.expander("Details / erreurs"):
@@ -130,10 +143,16 @@ with st.sidebar:
                 st.write("•", e)
 
     st.divider()
-    st.caption(
-        "Sans fichiers de modeles, l'onglet **Detection** est desactive mais "
-        "l'onglet **Resultats** reste utilisable. Voir `app/model/README.md`."
-    )
+    if not bundle.has_baseline:
+        st.caption(
+            "Sans fichiers de modeles, l'onglet **Detection** est desactive mais "
+            "l'onglet **Resultats** reste utilisable. Voir `app/model/README.md`."
+        )
+    elif not bundle.has_unet:
+        st.caption(
+            "Détection active. La carte du défaut nécessite `unet_resnet34.pt` "
+            "(voir `app/model/README.md`)."
+        )
 
 # --------------------------------------------------------------------------- tabs
 tab_detect, tab_results, tab_protocol = st.tabs(

@@ -55,7 +55,7 @@ app/
 ├── features.py       descripteurs 1 978 dims (reproduction du notebook 02)
 ├── inference.py      chargement des modeles + scores + carte U-Net
 ├── requirements.txt
-├── model/            artefacts (vide par defaut)
+├── model/            artefacts (RF, SVM, seuils, samples, U-Net local)
 └── README.md
 ```
 

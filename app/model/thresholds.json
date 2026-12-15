@@ -6,22 +6,26 @@
     "seed": 42,
     "size": 256,
     "n_features": 1978,
-    "source": "hand_feats.npy + preds_hand_rf.csv (alignes)",
-    "test_hand_rf": {
-      "auroc": 0.9588046321945213,
-      "pr_auc": 0.7817569101343482,
-      "f1": 0.6968838526912181,
-      "precision": 0.7109826589595376,
-      "recall": 0.6833333333333333,
-      "thr": 0.222
-    },
-    "test_hand_svm": {
-      "auroc": 0.9500384733764236,
-      "pr_auc": 0.7851459714043353,
-      "f1": 0.7246376811594203,
-      "precision": 0.7575757575757576,
-      "recall": 0.6944444444444444,
-      "thr": -0.15230028684742591
+    "source": "modeles reentraines localement (hand_feats.npy) + U-Net du notebook 08",
+    "note": "Seuils calcules sur la validation de ce poste (scikit-learn 1.10). L'execution Kaggle du rapport donne hand_rf=0.242 et hand_svm=-0.152339 ; l'AUROC est identique (0.959 / 0.950).",
+    "reference_run_kaggle": {
+      "hand_rf": 0.242,
+      "hand_svm": -0.1523385779323264,
+      "unet": 0.5,
+      "test_hand_rf": {
+        "auroc": 0.9589,
+        "pr_auc": 0.784,
+        "f1": 0.679,
+        "precision": 0.731,
+        "recall": 0.633
+      },
+      "test_hand_svm": {
+        "auroc": 0.95,
+        "pr_auc": 0.785,
+        "f1": 0.728,
+        "precision": 0.759,
+        "recall": 0.7
+      }
     }
   }
 }

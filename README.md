@@ -74,9 +74,10 @@ le navigateur sur http://localhost:8501).
   `app/model/unet_resnet34.pt` est présent.
 - **Résultats** : tableau final et figures du projet (toujours disponibles).
 
-Les modèles sont dans `app/model/` (le Random Forest réentraîné y est versionné, 9,5 Mo).
-Pour régénérer tous les artefacts (dont le U-Net), exécuter `notebooks/08_export_models.ipynb`
-sur Kaggle et décompresser `visa_models.zip` dans `app/model/`. Détails : [`app/README.md`](app/README.md).
+Les artefacts sont dans `app/model/` : Random Forest, SVM, scaler, seuils et 24 images
+d'exemple sont versionnés ; le U-Net (98 Mo) reste local. Pour le régénérer, exécuter
+`notebooks/08_export_models.ipynb` sur Kaggle et copier `unet_resnet34.pt` dans
+`app/model/`. Détails : [`app/README.md`](app/README.md).
 
 ## Structure du projet
 
