@@ -65,6 +65,9 @@ pip install -r app/requirements.txt
 streamlit run app/app.py
 ```
 
+Sous Windows, un double-clic sur `run_app.bat` suffit (installe le serveur et ouvre
+le navigateur sur http://localhost:8501).
+
 - **Détection** : calcule les 1 978 descripteurs (HOG + LBP + couleur) et applique la
   baseline (Random Forest ou SVM) → verdict *conforme* / *anomalie* avec score et seuil.
 - **Localisation** : carte du défaut superposée à l'image (U-Net), si
