@@ -47,9 +47,10 @@ Tableau complet avec intervalles de confiance bootstrap : [`results/final_table.
 | `04_ensembles` | Bagging OOB, XGBoost, stacking OOF | `visa-dataset` + split |
 | `05_specialized_cbir_segmentation` | CBIR + U-Net (segmentation) | `visa-dataset` + split |
 | `06_evaluation` | Tableau final, ROC/PR, AUROC/catégorie, analyse d'erreurs | `visa-dataset` + split |
+| `07_ssl_simclr` | SimCLR (ResNet50 *from scratch*, NT-Xent) + sonde linéaire — **optionnel** | `visa-dataset` + split |
 | `08_export_models` | Exporte les modèles pour l'app (`visa_models.zip`) | `visa-dataset` + split |
 
-GPU recommandé pour `03` et `05` ; `01`, `02`, `04`, `06` tournent sur CPU.
+GPU recommandé pour `03`, `05` et `07` ; `01`, `02`, `04`, `06` tournent sur CPU.
 
 ## Figures
 
