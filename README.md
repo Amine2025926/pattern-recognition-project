@@ -18,9 +18,9 @@ L'objectif : décider si une image d'objet industriel est **normale** ou **anorm
 |---|---|---|---|---|
 | Random Forest (HOG+LBP+couleur) | Baseline | **0,959** | 0,784 | 0,679 |
 | SVM RBF (HOG+LBP+couleur) | Baseline | 0,950 | 0,785 | **0,728** |
-| Stacking (OOF) | 2. Ensembles | 0,935 | 0,738 | 0,689 |
-| XGBoost | 2. Ensembles | 0,933 | 0,745 | 0,667 |
-| Bagging (300 arbres) | 2. Ensembles | 0,926 | 0,644 | 0,612 |
+| Stacking (OOF) | 2. Ensembles | 0,935 | 0,738 | 0,682 |
+| XGBoost | 2. Ensembles | 0,933 | 0,738 | 0,675 |
+| Bagging (300 arbres) | 2. Ensembles | 0,926 | 0,644 | 0,611 |
 | ResNet50 + linear probing | 1. Représentations | 0,913 | 0,699 | 0,621 |
 | SSL SimCLR + linear probing (optionnel) | 1. Représentations | 0,869 | 0,589 | 0,480 |
 | kNN aux normales | 1. Représentations | 0,731 | 0,340 | 0,285 |
@@ -28,6 +28,10 @@ L'objectif : décider si une image d'objet industriel est **normale** ou **anorm
 | Autoencodeur (reconstruction) | 1. Représentations | 0,593 | 0,178 | 0,278 |
 
 \* U-Net non déterministe (GPU) : AUROC 0,602 à 0,650 selon le run. IoU 0,086, Dice 0,123.
+
+Ces valeurs sont celles du run cité dans le rapport. `results/final_table.csv` provient
+d'une exécution ultérieure : mêmes modèles, écarts ≤ 0,008 (variabilité d'ordonnancement
+des ensembles ; les modèles classiques varient de moins de 0,003).
 
 **Constat principal** : la baseline classique bat les modèles profonds. Les défauts minuscules sont perdus lors du redimensionnement à 224/256 px. L'analyse de segmentation le confirme : l'IoU est ~8× meilleur sur les grands défauts que sur les petits.
 
@@ -85,6 +89,7 @@ sur Kaggle et décompresser `visa_models.zip` dans `app/model/`. Détails : [`ap
 ├── results/            # splits.csv, final_table.csv, preds_*.csv
 │   └── figures/        # figures générées par les notebooks
 ├── report/             # Rapport_VisA_final.docx
+├── slides/             # Soutenance_VisA_12slides.pptx (12 diapositives)
 ├── requirements.txt
 └── README.md
 ```

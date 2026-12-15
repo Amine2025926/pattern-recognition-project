@@ -292,6 +292,11 @@ with tab_results:
             ),
             width="stretch",
         )
+        st.caption(
+            "Valeurs de `results/final_table.csv` (exécution de référence du dépôt). Le rapport et "
+            "les diapositives citent une exécution antérieure : mêmes modèles, écarts ≤ 0,008 "
+            "sur les ensembles (variabilité d'ordonnancement), < 0,003 sur les modèles classiques."
+        )
 
         st.divider()
         st.subheader("Figures d'evaluation")
