@@ -43,6 +43,7 @@ Tableau complet avec intervalles de confiance bootstrap : [`results/final_table.
 | `04_ensembles` | Bagging OOB, XGBoost, stacking OOF | `visa-dataset` + split |
 | `05_specialized_cbir_segmentation` | CBIR + U-Net (segmentation) | `visa-dataset` + split |
 | `06_evaluation` | Tableau final, ROC/PR, AUROC/catégorie, analyse d'erreurs | `visa-dataset` + split |
+| `08_export_models` | Exporte les modèles pour l'app (`visa_models.zip`) | `visa-dataset` + split |
 
 GPU recommandé pour `03` et `05` ; `01`, `02`, `04`, `06` tournent sur CPU.
 
@@ -51,11 +52,35 @@ GPU recommandé pour `03` et `05` ; `01`, `02`, `04`, `06` tournent sur CPU.
 Toutes les figures sont dans [`results/figures/`](results/figures) (19 figures, organisées par famille) :
 `eda/`, `baseline/`, `embeddings/`, `ensembles/`, `segmentation/`, `evaluation/`, `ssl/`, `cbir/`.
 
+## Application de démonstration (Streamlit)
+
+Tester le pipeline sur une photo, sans Kaggle :
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/app.py
+```
+
+- **Détection** : calcule les 1 978 descripteurs (HOG + LBP + couleur) et applique la
+  baseline (Random Forest ou SVM) → verdict *conforme* / *anomalie* avec score et seuil.
+- **Localisation** : carte du défaut superposée à l'image (U-Net), si
+  `app/model/unet_resnet34.pt` est présent.
+- **Résultats** : tableau final et figures du projet (toujours disponibles).
+
+Les modèles sont dans `app/model/` (le Random Forest réentraîné y est versionné, 9,5 Mo).
+Pour régénérer tous les artefacts (dont le U-Net), exécuter `notebooks/08_export_models.ipynb`
+sur Kaggle et décompresser `visa_models.zip` dans `app/model/`. Détails : [`app/README.md`](app/README.md).
+
 ## Structure du projet
 
 ```
 .
-├── notebooks/          # 01_eda -> 06_evaluation
+├── app/                # application Streamlit (détection + localisation)
+│   ├── app.py
+│   ├── features.py     # descripteurs 1 978 dims (notebook 02)
+│   ├── inference.py
+│   └── model/          # artefacts (hand_rf.pkl, thresholds.json, ...)
+├── notebooks/          # 01_eda -> 06_evaluation, 08_export_models
 ├── src/                # data.py, features.py, utils.py
 ├── results/            # splits.csv, final_table.csv, preds_*.csv
 │   └── figures/        # figures générées par les notebooks

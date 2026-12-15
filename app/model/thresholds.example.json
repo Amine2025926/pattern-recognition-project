@@ -1,0 +1,12 @@
+{
+  "hand_rf": 0.242,
+  "hand_svm": -0.152339,
+  "unet": 0.5,
+  "meta": {
+    "seed": 42,
+    "size": 256,
+    "n_features": 1978,
+    "source": "exemple - valeurs du run de reference (notebooks 02 et 05)",
+    "note": "remplace ce fichier par celui produit par notebooks/08_export_models.ipynb"
+  }
+}
