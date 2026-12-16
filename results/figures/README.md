@@ -12,7 +12,6 @@ figures/
 ├── ensembles/              # Résultats ensembles (04_ensembles.ipynb)
 ├── segmentation/           # Résultats segmentation (05_specialized.ipynb)
 ├── evaluation/             # Évaluation finale (06_evaluation.ipynb)
-├── ssl/                    # Résultats SSL (07_ssl_simclr.ipynb)
 └── cbir/                   # CBIR (05_specialized.ipynb)
 ```
 
@@ -43,5 +42,4 @@ figures/
 | `evaluation/pr_curves.png` | 06 | Courbes PR détaillées |
 | `evaluation/auroc_per_category.png` | 06 | AUROC par catégorie |
 | `evaluation/error_examples.png` | 06 | Exemples erreurs FN/FP |
-| `ssl/ssl_training_curve.png` | 07 | Courbe training SimCLR |
 | `cbir/cbir_examples.png` | 05 | Exemples CBIR |

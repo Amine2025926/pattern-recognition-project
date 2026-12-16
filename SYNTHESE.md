@@ -50,7 +50,7 @@ Images redimensionnées en 256×256 (bilinéaire). Classifieurs :
 | Famille | Méthodes | Réglages clés |
 |---|---|---|
 | **Baseline** | SVM RBF, Random Forest, LogReg | voir ci-dessus |
-| **1. Représentations apprises** | ResNet50 + sonde linéaire · kNN aux normales · autoencodeur · SimCLR + sonde | ResNet50 ImageNet V2, 224 px, plongements 2 048 d, LogReg `C=0,1` · kNN = distance au plus proche normal de la même catégorie · AE convolutif 3→32→64→128→256→64, 20 époques, MSE, entraîné sur les normales, score = erreur de reconstruction · SimCLR sur 6 734 normales, 20 époques (perte 3,94 → 2,06) |
+| **1. Représentations apprises** | ResNet50 + sonde linéaire · kNN aux normales · autoencodeur | ResNet50 ImageNet V2, 224 px, plongements 2 048 d, LogReg `C=0,1` · kNN = distance au plus proche normal de la même catégorie · AE convolutif 3→32→64→128→256→64, 20 époques, MSE, entraîné sur les normales, score = erreur de reconstruction |
 | **2. Ensembles** | Bagging, XGBoost, Stacking OOF | entrée = PCA 128 (ResNet50) ⊕ PCA 64 (descripteurs) = **192 d** · Bagging 300 arbres (souche `DecisionTree` équilibrée), erreur OOB · XGBoost 600 arbres max, `lr=0,05`, profondeur 5, `subsample=0,8`, `colsample=0,6`, `scale_pos_weight`, early stopping 40 sur `aucpr` (meilleure itération : 518) · Stacking 5-fold `StratifiedKFold`, modèles de base LR + RF + XGB, méta-modèle LogReg équilibrée (poids appris : RF 7,2 · XGB 3,9 · LR 1,8) |
 | **3. Modules spécialisés** | U-Net (segmentation) · CBIR | U-Net `resnet34` ImageNet, 256×256, 12 époques, BCE + Dice, AdamW `3e-4`, batch 16, flips ; **score image = max de la carte** · CBIR : plongements ResNet50, voisins par similarité |
 
@@ -66,7 +66,6 @@ Images redimensionnées en 256×256 (bilinéaire). Classifieurs :
 | XGBoost | 2. Ensembles | 0,933 | 0,738 | 0,675 | 0,722 | 0,633 |
 | Bagging (300 arbres) | 2. Ensembles | 0,926 | 0,644 | 0,611 | 0,573 | 0,656 |
 | ResNet50 + sonde linéaire | 1. Représentations | 0,913 | 0,699 | 0,621 | 0,573 | 0,678 |
-| SimCLR + sonde linéaire (optionnel) | 1. Représentations | 0,869 | 0,589 | 0,480 | — | — |
 | kNN aux normales | 1. Représentations | 0,731 | 0,340 | 0,285 | 0,259 | 0,317 |
 | **U-Net** (score image = max proba) | 3. Spécialisé | 0,617 \* | 0,375 | 0,360 | 0,510 | 0,278 |
 | Autoencodeur (reconstruction) | 1. Représentations | 0,593 | 0,178 | 0,278 | 0,245 | 0,322 |
@@ -79,12 +78,6 @@ Intervalles de confiance 95 % (bootstrap) : RF **[0,947 ; 0,970]**, SVM **[0,934
 > stacking F1 0,689 · XGB 0,935 / 0,745 / 0,667 · bagging 0,612 · AE 0,590 / 0,179 / 0,292.
 > Écarts ≤ 0,008 sur les ensembles, < 0,003 sur les modèles classiques. Les deux runs
 > sont réels ; le rapport cite le premier.
-
-> **SSL (optionnel)** : le pré-entraînement contrastif est **stochastique**.
-> Le run cité par le rapport donne **0,869** ; les prédictions archivées
-> (`results/preds_ssl_linprobe.csv`, `ssl_emb.npy`) donnent **0,812**
-> (macro AUROC par catégorie : 0,781). La conclusion ne bouge pas :
-> SSL < ResNet50/ImageNet (0,913) < Random Forest (0,959).
 
 ---
 

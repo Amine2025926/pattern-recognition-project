@@ -22,7 +22,6 @@ L'objectif : décider si une image d'objet industriel est **normale** ou **anorm
 | XGBoost | 2. Ensembles | 0,933 | 0,738 | 0,675 |
 | Bagging (300 arbres) | 2. Ensembles | 0,926 | 0,644 | 0,611 |
 | ResNet50 + linear probing | 1. Représentations | 0,913 | 0,699 | 0,621 |
-| SSL SimCLR + linear probing (optionnel) | 1. Représentations | 0,869 | 0,589 | 0,480 |
 | kNN aux normales | 1. Représentations | 0,731 | 0,340 | 0,285 |
 | U-Net ResNet34 (max proba) | 3. Spécialisé | 0,617* | 0,375 | 0,360 |
 | Autoencodeur (reconstruction) | 1. Représentations | 0,593 | 0,178 | 0,278 |
@@ -53,8 +52,8 @@ GPU recommandé pour `03` et `05` ; `01`, `02`, `04`, `06` tournent sur CPU.
 
 ## Figures
 
-Toutes les figures sont dans [`results/figures/`](results/figures) (19 figures, organisées par famille) :
-`eda/`, `baseline/`, `embeddings/`, `ensembles/`, `segmentation/`, `evaluation/`, `ssl/`, `cbir/`.
+Toutes les figures sont dans [`results/figures/`](results/figures) (18 figures, organisées par famille) :
+`eda/`, `baseline/`, `embeddings/`, `ensembles/`, `segmentation/`, `evaluation/`, `cbir/`.
 
 ## Application de démonstration (Streamlit)
 
