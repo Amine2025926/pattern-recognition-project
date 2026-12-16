@@ -88,13 +88,17 @@ d'exemple sont versionnés ; le U-Net (98 Mo) reste local. Pour le régénérer,
 │   ├── app.py
 │   ├── features.py     # descripteurs 1 978 dims (notebook 02)
 │   ├── inference.py
-│   └── model/          # artefacts (hand_rf.pkl, thresholds.json, ...)
-├── notebooks/          # 01_eda -> 06_evaluation, 08_export_models
+│   ├── requirements.txt
+│   └── model/          # artefacts (hand_rf.pkl, hand_svm.pkl, scaler.pkl,
+│                       #   thresholds.json, samples/ ; U-Net local non versionné)
+├── notebooks/          # 01_eda → 06_evaluation, 07_ssl_simclr (option), 08_export_models
 ├── src/                # data.py, features.py, utils.py
 ├── results/            # splits.csv, final_table.csv, preds_*.csv
-│   └── figures/        # figures générées par les notebooks
-├── report/             # Rapport_VisA_final.docx
+│   └── figures/        # 19 figures par famille (8 sous-dossiers)
+├── report/             # Rapport_VisA_final.docx + Rapport_VisA_final.pdf
 ├── slides/             # Soutenance_VisA_12slides.pptx (12 diapositives)
+├── SYNTHESE.md         # résumé méthodes / modèles / métriques
+├── run_app.bat         # lanceur Windows de la démo
 ├── requirements.txt
 └── README.md
 ```
