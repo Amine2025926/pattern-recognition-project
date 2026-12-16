@@ -47,10 +47,9 @@ Tableau complet avec intervalles de confiance bootstrap : [`results/final_table.
 | `04_ensembles` | Bagging OOB, XGBoost, stacking OOF | `visa-dataset` + split |
 | `05_specialized_cbir_segmentation` | CBIR + U-Net (segmentation) | `visa-dataset` + split |
 | `06_evaluation` | Tableau final, ROC/PR, AUROC/catégorie, analyse d'erreurs | `visa-dataset` + split |
-| `07_ssl_simclr` | SimCLR (ResNet50 *from scratch*, NT-Xent) + sonde linéaire — **optionnel** | `visa-dataset` + split |
 | `08_export_models` | Exporte les modèles pour l'app (`visa_models.zip`) | `visa-dataset` + split |
 
-GPU recommandé pour `03`, `05` et `07` ; `01`, `02`, `04`, `06` tournent sur CPU.
+GPU recommandé pour `03` et `05` ; `01`, `02`, `04`, `06` tournent sur CPU.
 
 ## Figures
 
@@ -91,7 +90,7 @@ d'exemple sont versionnés ; le U-Net (98 Mo) reste local. Pour le régénérer,
 │   ├── requirements.txt
 │   └── model/          # artefacts (hand_rf.pkl, hand_svm.pkl, scaler.pkl,
 │                       #   thresholds.json, samples/ ; U-Net local non versionné)
-├── notebooks/          # 01_eda → 06_evaluation, 07_ssl_simclr (option), 08_export_models
+├── notebooks/          # 01_eda → 06_evaluation, 08_export_models
 ├── src/                # data.py, features.py, utils.py
 ├── results/            # splits.csv, final_table.csv, preds_*.csv
 │   └── figures/        # 19 figures par famille (8 sous-dossiers)

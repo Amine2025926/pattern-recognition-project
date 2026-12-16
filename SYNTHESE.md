@@ -139,7 +139,7 @@ normales (≈ 0,89), donc le CBIR seul n'apporte pas d'information de défaut.
 
 | Besoin | Où |
 |---|---|
-| Notebooks 01 → 06, 07 (SSL optionnel) et 08 (export modèles) | `notebooks/` |
+| Notebooks 01 → 06 et 08 (export modèles) | `notebooks/` |
 | Split figé et tableau final | `results/splits.csv`, `results/final_table.csv` |
 | 19 figures | `results/figures/` (8 sous-dossiers) |
 | Rapport | `report/` · Slides : `slides/` |
