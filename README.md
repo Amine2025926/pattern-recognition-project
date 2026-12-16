@@ -115,5 +115,5 @@ Puis, sur Kaggle : ajouter `visa-dataset` en input. Exécuter `01_eda` une premi
 
 ## Équipe / rôles
 
-- **Belhadi Mohamed El Amine** — notebooks 01 (EDA + split), 03 (embeddings), 05 (CBIR + segmentation)
-- **Boudjenah Lyes** — notebooks 02 (baseline), 04 (ensembles), 06 (évaluation)
+- **Belhadi Mohamed El Amine** — notebooks 01 (EDA + split), 02 (baseline), 05 (CBIR + segmentation)
+- **Boudjenah Lyes** — notebooks 03 (embeddings), 04 (ensembles), 06 (évaluation)
